@@ -1,0 +1,13 @@
+﻿<Application x:Class="VSRPP_Part2.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:VSRPP_Part2">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Подключаение словаря стилей -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Lab5/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
