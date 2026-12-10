@@ -1,1 +1,26 @@
-<Window x:Class="VSRPP_Part2.Lab6.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:VSRPP_Part2.Lab6" Title="Лабораторная 6 — привязка данных" Height="520" Width="760"><Window.Resources><local:ActiveTextConverter x:Key="ActiveText"/></Window.Resources><Grid Margin="20"><Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><DockPanel Grid.Column="0"><Button DockPanel.Dock="Bottom" Content="Добавить" Height="38" Margin="0,10,0,0" Click="Add_Click"/><ListBox ItemsSource="{Binding People}" x:Name="PeopleList" DisplayMemberPath="Name"/></DockPanel><StackPanel Grid.Column="1" Margin="24,0,0,0"><TextBlock Text="Карточка пользователя" FontSize="22" FontWeight="Bold" Margin="0,0,0,18"/><TextBlock Text="Имя"/><TextBox Text="{Binding SelectedItem.Name, ElementName=PeopleList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/><TextBlock Text="Возраст"/><TextBox Text="{Binding SelectedItem.Age, ElementName=PeopleList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/><CheckBox Content="Активен" IsChecked="{Binding SelectedItem.IsActive, ElementName=PeopleList, Mode=TwoWay}"/><TextBlock Margin="0,18,0,0" FontSize="16" Text="{Binding SelectedItem.IsActive, ElementName=PeopleList, Converter={StaticResource ActiveText}}"/><TextBlock Margin="0,8,0,0" Text="{Binding SelectedItem.Age, ElementName=PeopleList, StringFormat=Возраст: {0} лет}"/></StackPanel></Grid></Window>
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:VSRPP_Part2.Lab6" x:Class="VSRPP_Part2.Lab6.MainWindow" Title="Лабораторная 6 — привязка данных" Height="520" Width="760">
+    <Window.Resources>
+        <local:ActiveTextConverter x:Key="ActiveText"/>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0">
+            <Button DockPanel.Dock="Bottom" Content="Добавить" Height="38" Margin="0,10,0,0" Click="Add_Click"/>
+            <ListBox ItemsSource="{Binding People}" x:Name="PeopleList" DisplayMemberPath="Name"/>
+        </DockPanel>
+        <StackPanel Grid.Column="1" Margin="24,0,0,0">
+            <TextBlock Text="Карточка пользователя" FontSize="22" FontWeight="Bold" Margin="0,0,0,18"/>
+            <TextBlock Text="Имя"/>
+            <TextBox Text="{Binding SelectedItem.Name, ElementName=PeopleList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+            <TextBlock Text="Возраст"/>
+            <TextBox Text="{Binding SelectedItem.Age, ElementName=PeopleList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+            <CheckBox Content="Активен" IsChecked="{Binding SelectedItem.IsActive, ElementName=PeopleList, Mode=TwoWay}"/>
+            <TextBlock Margin="0,18,0,0" FontSize="16" Text="{Binding SelectedItem.IsActive, ElementName=PeopleList, Converter={StaticResource ActiveText}}"/>
+            <TextBlock Margin="0,8,0,0" Text="{Binding SelectedItem.Age, ElementName=PeopleList, StringFormat=Возраст: {0} лет}"/>
+        </StackPanel>
+    </Grid>
+</Window>
