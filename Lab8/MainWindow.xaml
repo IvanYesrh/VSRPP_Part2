@@ -1,12 +1,23 @@
-﻿<Window x:Class="VSRPP_Part2.Lab8.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:VSRPP_Part2.Lab8"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="VSRPP_Part2.Lab8.MainWindow" Title="Лабораторная 8 — команды" Height="580" Width="620">
+    <ScrollViewer>
+        <StackPanel Margin="26">
+            <TextBlock Text="Команды и параметры" FontSize="24" FontWeight="Bold" Margin="0,0,0,18"/>
+            <TextBlock Text="Имя"/>
+            <TextBox Text="{Binding Name,UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+            <TextBlock Text="Возраст"/>
+            <TextBox Text="{Binding Age,UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+            <CheckBox Content="Студент" IsChecked="{Binding IsStudent}" Margin="0,0,0,16"/>
+            <WrapPanel>
+                <Button Content="Показать информацию" Command="{Binding ShowInfoCommand}" Padding="12,7" Margin="0,0,8,8"/>
+                <Button Content="Удалить пользователя" Command="{Binding DeleteUserCommand}" CommandParameter="{Binding Name}" Padding="12,7" Margin="0,0,8,8"/>
+                <Button Content="Выбрать файл" Command="{Binding ShowDialogCommand}" Padding="12,7" Margin="0,0,8,8"/>
+            </WrapPanel>
+            <TextBlock Text="{Binding SelectedFilePath}" TextWrapping="Wrap" Margin="0,2,0,16"/>
+            <Separator Margin="0,0,0,14"/>
+            <TextBlock Text="Ссылка для открытия"/>
+            <TextBox Text="{Binding Url,UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,8"/>
+            <Button Content="Открыть ссылку в браузере" Command="{Binding OpenLinkCommand}" CommandParameter="{Binding Url}" HorizontalAlignment="Left" Padding="14,8"/>
+        </StackPanel>
+    </ScrollViewer>
 </Window>
