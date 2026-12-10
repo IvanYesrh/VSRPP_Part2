@@ -20,7 +20,16 @@
                 <DiscreteColorKeyFrame KeyTime="0:0:0" Value="DarkSlateBlue"/>
                 <LinearColorKeyFrame KeyTime="0:0:2" Value="Crimson"/>
             </ColorAnimationUsingKeyFrames>
-            <MatrixAnimationUsingPath Storyboard.TargetName="Dot" Storyboard.TargetProperty="RenderTransform.Matrix" Duration="0:0:4" DoesRotateWithTangent="False" PathGeometry="M 30,210 C 120,80 220,330 330,170 S 500,100 620,220"/>
+            <MatrixAnimationUsingPath Storyboard.TargetName="Dot" Storyboard.TargetProperty="RenderTransform.Matrix" Duration="0:0:4" DoesRotateWithTangent="False">
+                <MatrixAnimationUsingPath.PathGeometry>
+                    <PathGeometry>
+                        <PathFigure StartPoint="30,210">
+                            <BezierSegment Point1="120,80" Point2="220,330" Point3="330,170"/>
+                            <BezierSegment Point1="440,10" Point2="500,100" Point3="620,220"/>
+                        </PathFigure>
+                    </PathGeometry>
+                </MatrixAnimationUsingPath.PathGeometry>
+            </MatrixAnimationUsingPath>
         </Storyboard>
     </Window.Resources>
     <Grid Margin="20">
