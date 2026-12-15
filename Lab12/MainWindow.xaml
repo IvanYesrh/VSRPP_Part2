@@ -20,8 +20,15 @@
         <TabControl Grid.Row="1">
             <TabItem Header="Видео">
                 <DockPanel Margin="8">
-                    <TextBlock x:Name="VideoPath" DockPanel.Dock="Bottom" Text="Видео не выбрано" Margin="0,8,0,0"/>
-                    <MediaElement x:Name="Player" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform"/>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <TextBlock x:Name="VideoPath" Text="Видео не выбрано" TextTrimming="CharacterEllipsis"/>
+                        <DockPanel Margin="0,6,0,0">
+                            <TextBlock x:Name="VideoPosition" DockPanel.Dock="Left" Text="00:00" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="VideoDuration" DockPanel.Dock="Right" Text="00:00" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            <Slider x:Name="VideoSeekSlider" Minimum="0" Maximum="1" IsEnabled="False" IsMoveToPointEnabled="True" ValueChanged="VideoSeekSlider_ValueChanged"/>
+                        </DockPanel>
+                    </StackPanel>
+                    <MediaElement x:Name="Player" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" MediaOpened="Player_MediaOpened"/>
                 </DockPanel>
             </TabItem>
             <TabItem Header="Изображение">

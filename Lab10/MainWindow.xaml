@@ -39,6 +39,7 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal">
             <Button x:Name="StartButton" Content="Запуск анимации" Click="Start_Click" Padding="14,8" Margin="0,0,8,0"/>
+            <Button x:Name="PauseButton" Content="Пауза" Click="Pause_Click" Padding="14,8" Margin="0,0,8,0"/>
             <Button x:Name="StopButton" Content="Остановить" Click="Stop_Click" Padding="14,8"/>
         </StackPanel>
         <Canvas Grid.Row="1" Margin="0,16,0,0" Background="#FFF4F7FB">

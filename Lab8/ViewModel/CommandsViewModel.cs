@@ -28,7 +28,9 @@ public sealed class CommandsViewModel : INotifyPropertyChanged
     public CommandsViewModel()
     {
         ShowInfoCommand = new RelayCommand(
-            _ => MessageBox.Show($"{Name}, {Age} лет, {(IsStudent ? "студент" : "не студент")}", "Пользователь"),
+            _ => MessageBox.Show(
+                $"Имя: {Name}\nВозраст: {Age} лет\nСтатус: {(IsStudent ? "студент" : "не студент")}\nВыбранный файл: {SelectedFilePath}\nСсылка: {Url}",
+                "Информация о пользователе"),
             _ => !string.IsNullOrWhiteSpace(Name));
         DeleteUserCommand = new RelayCommand(parameter =>
         {
