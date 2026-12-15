@@ -1,27 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-
-namespace VSRPP_Part2.Lab11
+namespace VSRPP_Part2.Lab11;
+public partial class MainWindow:Window
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
-    {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
-    }
+ public MainWindow(){InitializeComponent();}
+ private void Window_Drag(object sender,System.Windows.Input.MouseButtonEventArgs e){if(e.LeftButton==System.Windows.Input.MouseButtonState.Pressed)DragMove();}
+ private void Minimize_Click(object sender,RoutedEventArgs e)=>WindowState=WindowState.Minimized;
+ private void Close_Click(object sender,RoutedEventArgs e)=>Close();
+ private void Window_Loaded(object sender,RoutedEventArgs e)
+ {
+  TreeReport.Text = $"Подсчёт дерева (узлы без самого корня): окно — логических {CountLogical(this)}, визуальных {CountVisual(this)}; уведомление — логических {CountLogical(Notice)}, визуальных {CountVisual(Notice)}. Для проверки используйте Live Visual Tree / Snoop.";
+ }
+ private static int CountVisual(DependencyObject root)
+ {
+  int count = 0;
+  for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+  {
+   var child = VisualTreeHelper.GetChild(root, i);
+   count++;
+   count += CountVisual(child);
+  }
+  return count;
+ }
+ private static int CountLogical(DependencyObject root)
+ {
+  int count = 0;
+  foreach (var child in LogicalTreeHelper.GetChildren(root))
+  {
+   if (child is DependencyObject dependencyChild)
+   {
+    count++;
+    count += CountLogical(dependencyChild);
+   }
+  }
+  return count;
+ }
 }

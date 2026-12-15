@@ -1,4 +1,4 @@
-﻿using System.Configuration;
+using System.Configuration;
 using System.Data;
 using System.Windows;
 
@@ -18,7 +18,7 @@ namespace VSRPP_Part2
             // ==========================================
 
             
-            var Window = new Lab5.MainWindow();
+            var Window = new VSRPP_Part2.Lab12.MainWindow();
             Window.Show();
 
             
